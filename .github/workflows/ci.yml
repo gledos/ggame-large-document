@@ -1,30 +1,23 @@
 name: ci
+# 2026-12-17：分站已合并进主站 ggame.gledos.science。
+# 这里只生成跳转页（make_redirects.py）并发布到 gh-pages 分支，旧链接会跳到主站对应页面。
 on:
   push:
     branches:
-    - master
     - main
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-python@v4
-      with:
-        python-version: 3.x
-    - run: pip install mkdocs-material
-    - run: pip install mkdocs-material-extensions
-    - run: pip install mkdocs-abs-rel-plugin
-    - run: pip install mkdocs-blogging-plugin
-    - run: pip install mkdocs-callouts
-    - run: pip install mkdocs-exclude
-    - run: pip install mkdocs-exclude-search
-    - run: pip install mkdocs-minify-plugin
-    - run: pip install mkdocs-redirects
-    - run: pip install mkdocs-roamlinks-plugin
-    - run: pip install mkdocs-video
-    - run: pip install mkdocs-glightbox
-    - run: pip install pymdown-extensions
-    - run: mkdocs gh-deploy --force
+    - uses: actions/checkout@v4
+    - run: python3 make_redirects.py site
+    - name: Publish to gh-pages
+      working-directory: site
+      run: |
+        git init -q -b gh-pages
+        git add -A
+        git -c user.name="github-actions[bot]" -c user.email="41898208+github-actions[bot]@users.noreply.github.com" commit -q -m "Deploy redirects from ${GITHUB_SHA}"
+        git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
