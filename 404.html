@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页面已迁移 - 游戏和谐 Wiki</title>
+<meta name="robots" content="noindex">
+<script>
+var map = {"APP侵害用户权益专项整治行动/": "punish/", "游戏审批结果/": "allowlist/"};
+var path = decodeURIComponent(location.pathname).replace(/^\/+/, "").replace(/\.md$/, ".html");
+var target = "https://ggame.gledos.science/";
+for (var old in map) {
+  if (path.indexOf(old) === 0) { target = "https://ggame.gledos.science/" + encodeURI(map[old] + path); break; }
+}
+location.replace(target + location.hash);
+</script>
+</head>
+<body>
+<p>大型文档分站已合并进主站，请前往 <a href="https://ggame.gledos.science/">游戏和谐 Wiki</a>。</p>
+</body>
+</html>
